@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-xl mx-auto bg-white p-6 rounded shadow mt-6">
+    <h2 class="text-xl font-bold mb-4 text-center">Contact Us</h2>
+    
+    <!-- Contact Form -->
+    <form method="POST" class="mb-6">
+        <input name="name" placeholder="Your Name" required class="w-full mb-3 p-2 border rounded">
+        <input name="email" type="email" placeholder="Your Email" required class="w-full mb-3 p-2 border rounded">
+        <input name="phone" placeholder="Your Phone" required class="w-full mb-3 p-2 border rounded">
+        <textarea name="message" placeholder="Your Message" required class="w-full mb-3 p-2 border rounded"></textarea>
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800 w-full">Send Message</button>
+    </form>
+
+    <!-- Static Contact Info -->
+    <div class="bg-gray-100 p-4 rounded text-sm leading-relaxed">
+        <p><strong>Phone Number:</strong> <a href="tel:7397710704" class="text-blue-600">7397710704</a></p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/917397710704" class="text-green-600" target="_blank">7397710704</a></p>
+        <p><strong>Address:</strong> 22, South Bazaar, Palayamkottai, Tirunelveli</p>
+        <p><strong>Instagram:</strong> <a href="https://www.instagram.com/a_plus_mobile" class="text-pink-500" target="_blank">@a_plus_mobile</a></p>
+    </div>
+</div>
+{% endblock %}

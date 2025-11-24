@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>A+ Mobile</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss/dist/tailwind.min.css">
+</head>
+<body class="bg-gray-50">
+
+<!-- 🧭 Navbar -->
+<nav class="bg-blue-800 text-white p-4 flex justify-between items-center">
+  <div class="font-bold text-xl">A+ Mobile Sales and Services</div>
+  <div class="space-x-4">
+    {% if session.get('user_email') == 'sayakhil@gmail.com' %}
+      <!-- 🔐 Admin Navbar -->
+      <a href="/" class="hover:text-yellow-300">Home</a>
+      <a href="/admin-portal-8745" class="hover:text-yellow-300">Admin Dashboard</a>
+      <a href="/upload-product" class="hover:text-yellow-300">Upload Product</a>
+      <a href="/logout" class="hover:text-red-300">Logout</a>
+
+    {% elif session.get('user_id') %}
+      <!-- 👤 Logged-in User Navbar -->
+      <a href="/" class="hover:text-yellow-300">Home</a>
+      <a href="/direct-services" class="hover:text-yellow-300">Direct Services</a>
+      <a href="/products" class="hover:text-yellow-300">Products</a>
+      <a href="/cart" class="hover:text-yellow-300">Cart</a>
+      <a href="{{ url_for('contact') }}" class="hover:text-yellow-300">Contact</a>
+      <a href="/logout" class="hover:text-red-300">Logout</a>
+
+    {% else %}
+      <!-- 🚪 Guest Navbar -->
+      <a href="/" class="hover:text-yellow-300">Home</a>
+      <a href="/products" class="hover:text-yellow-300">Products</a>
+      <a href="{{ url_for('contact') }}" class="hover:text-yellow-300">Contact</a>
+      <a href="/login" class="hover:text-green-300">Login</a>
+      <a href="/register" class="hover:text-green-300">Register</a>
+    {% endif %}
+  </div>
+</nav>
+
+<!-- 📦 Page Content -->
+<div class="container mx-auto p-6">
+  {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

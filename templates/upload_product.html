@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold text-center mb-4">Upload New Product</h2>
+
+<form method="POST" enctype="multipart/form-data" class="max-w-xl mx-auto bg-white p-6 rounded shadow">
+    <input name="name" placeholder="Product Name" required class="w-full mb-3 p-2 border rounded" />
+    <input name="actual_price" type="number" placeholder="Actual Price" required class="w-full mb-3 p-2 border rounded" />
+    <input name="offer_price" type="number" placeholder="Offer Price" required class="w-full mb-3 p-2 border rounded" />
+    
+    <label class="block mb-2 font-medium">Upload Product Image</label>
+    <input type="file" name="image" required class="mb-4" />
+
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800">Upload</button>
+</form>
+{% endblock %}

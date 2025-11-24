@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4 text-center">Admin Dashboard</h2>
+
+<h3 class="text-xl font-semibold mb-2">Registered Users</h3>
+<ul class="mb-6">
+    {% for user in users %}
+        <li>{{ user.name }} - {{ user.email }} - {{ user.phone }}</li>
+    {% endfor %}
+</ul>
+
+<h3 class="text-xl font-semibold mb-2">Service Requests</h3>
+<ul class="mb-6">
+    {% for s in services %}
+        <li>{{ s.name }} - {{ s.mobile_model }} - {{ s.issue }}</li>
+    {% endfor %}
+</ul>
+
+<h3 class="text-xl font-semibold mb-2">Orders</h3>
+<ul>
+    {% for o in orders %}
+        <li>{{ o.name }} - ₹{{ o.total_amount }} - {{ o.payment_method }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

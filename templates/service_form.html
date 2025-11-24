@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold text-center mb-6">Mobile Service Request</h2>
+
+<form method="POST" enctype="multipart/form-data" class="max-w-xl mx-auto bg-white p-6 rounded shadow">
+    <input name="name" placeholder="Your Name" required class="w-full mb-3 p-2 border rounded" />
+    <input name="phone" placeholder="Phone Number" required class="w-full mb-3 p-2 border rounded" />
+    <input name="mobile_model" placeholder="Mobile Name & Model" required class="w-full mb-3 p-2 border rounded" />
+    <textarea name="issue" placeholder="Describe the issue" required class="w-full mb-3 p-2 border rounded"></textarea>
+    
+    <label class="block mb-2 font-medium">Upload Photo (if needed)</label>
+    <input type="file" name="image" class="mb-4" />
+
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800">Submit Request</button>
+</form>
+{% endblock %}

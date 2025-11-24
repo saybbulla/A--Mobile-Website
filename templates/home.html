@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- 🏠 Welcome Banner -->
+<div class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-center py-8 rounded-lg shadow-md mb-6">
+    <h1 class="text-3xl font-bold mb-2 animate-bounce">Welcome to A+ Mobile Sales & Services</h1>
+    <p class="text-lg">Your one-stop solution for mobiles, accessories, and expert services!</p>
+</div>
+
+<!-- 🔁 Scrolling Shop Offers -->
+<marquee behavior="scroll" direction="left" scrollamount="6" class="text-xl text-blue-700 font-semibold mb-6">
+    🔥 50% OFF on Mobile Cases | 🎧 New Earbuds Arrived | 🚚 Free Delivery on Orders over ₹999
+</marquee>
+
+<!-- 🛍️ Featured Products Carousel -->
+<h2 class="text-xl font-bold mb-4">Featured Products</h2>
+<div class="overflow-x-auto whitespace-nowrap space-x-4 scroll-smooth px-2">
+    <div class="inline-block bg-white rounded shadow w-64 p-4">
+        <img src="{{ url_for('static', filename='images/download (1).jfif') }}" class="h-40 w-full object-contain mb-2">
+        <h3 class="font-semibold">Redmi Earbuds</h3>
+        <p class="text-sm text-gray-500">₹799</p>
+    </div>
+    <div class="inline-block bg-white rounded shadow w-64 p-4">
+        <img src="{{ url_for('static', filename='images/download.jfif') }}" class="h-40 w-full object-contain mb-2">
+        <h3 class="font-semibold">OnePlus Mobile Case</h3>
+        <p class="text-sm text-gray-500">₹299</p>
+    </div>
+    <div class="inline-block bg-white rounded shadow w-64 p-4">
+        <img src="{{ url_for('static', filename='images/download (2).jfif') }}" class="h-40 w-full object-contain mb-2">
+        <h3 class="font-semibold">Samsung Charger</h3>
+        <p class="text-sm text-gray-500">₹849</p>
+    </div>
+    <div class="inline-block bg-white rounded shadow w-64 p-4">
+        <img src="{{ url_for('static', filename='images/download (3).jfif') }}" class="h-40 w-full object-contain mb-2">
+        <h3 class="font-semibold">Speaker</h3>
+        <p class="text-sm text-gray-500">₹549</p>
+    </div>
+    <!-- Add more featured products here -->
+</div>
+
+{% endblock %}

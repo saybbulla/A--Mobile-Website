@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-xl font-bold text-center mb-4">Edit Product</h2>
+
+<form method="POST" enctype="multipart/form-data" class="max-w-xl mx-auto bg-white p-6 rounded shadow">
+    <input name="name" value="{{ product.name }}" placeholder="Product Name" required class="w-full mb-3 p-2 border rounded" />
+    <input name="actual_price" type="number" value="{{ product.actual_price }}" required class="w-full mb-3 p-2 border rounded" />
+    <input name="offer_price" type="number" value="{{ product.offer_price }}" required class="w-full mb-3 p-2 border rounded" />
+
+    <label class="block mb-2 font-medium">Replace Image (optional)</label>
+    <input type="file" name="image" class="mb-4" />
+
+    <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-800">Update Product</button>
+</form>
+{% endblock %}

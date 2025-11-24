@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-xl font-bold text-center mb-4">Your Cart</h2>
+
+{% if items %}
+<ul class="max-w-xl mx-auto bg-white p-4 rounded shadow mb-6">
+    {% for item in items %}
+    <li class="flex justify-between border-b py-2 items-center">
+    <img src="{{ url_for('static', filename=item.image_url) }}" alt="Product Image" class="w-12 h-12 object-cover rounded">
+        <div>
+            <span class="font-semibold">{{ item.product_name }}</span>
+            <span class="text-gray-500 ml-2">₹{{ item.price }}</span>
+        </div>
+        <a href="{{ url_for('delete_cart_item', item_id=item.id) }}"
+   onclick="return confirm('Are you sure you want to remove this item?')"
+   class="text-red-600 hover:text-red-800 text-sm flex items-center gap-1">
+   <i class="fas fa-trash"></i> Delete
+</a>
+
+    </li>
+    {% endfor %}
+    <li class="flex justify-between font-bold pt-2">
+        <span>Total</span>
+        <span>₹{{ total }}</span>
+    </li>
+</ul>
+
+
+<!-- Payment Form -->
+<form method="POST" class="max-w-xl mx-auto bg-white p-6 rounded shadow">
+    <input name="name" placeholder="Full Name" required class="w-full mb-3 p-2 border rounded" />
+    <input name="phone" placeholder="Phone Number" required class="w-full mb-3 p-2 border rounded" />
+    <textarea name="address" placeholder="Shipping Address" required class="w-full mb-3 p-2 border rounded"></textarea>
+
+    <div class="mb-3">
+        <label class="font-medium block mb-2">Select Payment Method:</label>
+        <input type="radio" name="payment" value="COD" required> Cash on Delivery<br>
+        <input type="radio" name="payment" value="GPay"> GPay
+    </div>
+
+    <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-800">Place Order</button>
+</form>
+{% else %}
+<p class="text-center text-gray-500">Your cart is empty.</p>
+{% endif %}
+{% endblock %}

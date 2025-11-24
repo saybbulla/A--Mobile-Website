@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4 text-center">Register</h2>
+<form method="POST" class="max-w-md mx-auto bg-white p-6 rounded shadow">
+    <input name="name" placeholder="Full Name" required class="w-full mb-3 p-2 border rounded" />
+    <input name="phone" placeholder="Phone Number" required class="w-full mb-3 p-2 border rounded" />
+    <input name="email" type="email" placeholder="Email" required class="w-full mb-3 p-2 border rounded" />
+    <input name="password" type="password" placeholder="Create Password" required class="w-full mb-3 p-2 border rounded" />
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Register</button>
+</form>
+{% endblock %}
